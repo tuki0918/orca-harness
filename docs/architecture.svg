@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2328">
+  <title>Orca dev team harness</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+
+  <!-- Owner -->
+  <rect x="30" y="40" width="200" height="110" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text x="130" y="78" text-anchor="middle" font-size="17" font-weight="700">Owner</text>
+  <text x="130" y="104" text-anchor="middle" font-size="12">requests, decisions</text>
+  <text x="130" y="124" text-anchor="middle" font-size="12">real-app acceptance</text>
+
+  <!-- Owner <-> Manta -->
+  <path d="M230,80 H474" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="354" y="71" text-anchor="middle" font-size="11" fill="#57606a">request</text>
+  <path d="M478,115 H234" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="354" y="133" text-anchor="middle" font-size="11" fill="#57606a">report, questions</text>
+
+  <!-- Manta -->
+  <rect x="478" y="40" width="390" height="110" rx="10" fill="#e8f0fe" stroke="#3b6fd8" stroke-width="2"/>
+  <text x="673" y="72" text-anchor="middle" font-size="16" font-weight="700">Manta — Engineering Manager</text>
+  <text x="673" y="92" text-anchor="middle" font-size="12" fill="#3b4a66">Orca bot (Claude), one Item per task</text>
+  <text x="673" y="116" text-anchor="middle" font-size="12">acceptance criteria, mode, delegation</text>
+  <text x="673" y="134" text-anchor="middle" font-size="12">mediation, quality gates, final report</text>
+
+  <!-- Owner -> standing bots -->
+  <path d="M130,150 V196" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="140" y="178" font-size="11" fill="#57606a">asks directly</text>
+
+  <!-- Manta -> standing bots -->
+  <path d="M478,146 H400 V300 H234" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="317" y="292" text-anchor="middle" font-size="11" fill="#57606a">consults at</text>
+  <text x="317" y="318" text-anchor="middle" font-size="11" fill="#57606a">decision points</text>
+
+  <!-- Standing bots -->
+  <rect x="30" y="200" width="200" height="270" rx="10" fill="#ffffff" stroke="#8a8f98" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="130" y="223" text-anchor="middle" font-size="13" font-weight="700">Standing bots</text>
+  <text x="130" y="239" text-anchor="middle" font-size="11" fill="#57606a">own chats, no pstack</text>
+  <rect x="50" y="250" width="160" height="62" rx="8" fill="#f3f3f5" stroke="#8a8f98"/>
+  <text x="130" y="276" text-anchor="middle" font-size="14" font-weight="600">Octo</text>
+  <text x="130" y="296" text-anchor="middle" font-size="11" fill="#57606a">engineering (Claude)</text>
+  <rect x="50" y="322" width="160" height="62" rx="8" fill="#f3f3f5" stroke="#8a8f98"/>
+  <text x="130" y="348" text-anchor="middle" font-size="14" font-weight="600">Hammer</text>
+  <text x="130" y="368" text-anchor="middle" font-size="11" fill="#57606a">quality (Codex)</text>
+  <rect x="50" y="394" width="160" height="62" rx="8" fill="#f3f3f5" stroke="#8a8f98"/>
+  <text x="130" y="420" text-anchor="middle" font-size="14" font-weight="600">Jelly</text>
+  <text x="130" y="440" text-anchor="middle" font-size="11" fill="#57606a">UI/UX (Claude)</text>
+
+  <!-- Manta -> workers -->
+  <path d="M673,150 V214" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="683" y="188" font-size="11" fill="#57606a">starts workers, passes results on</text>
+
+  <!-- Task worktree -->
+  <rect x="415" y="218" width="515" height="252" rx="12" fill="#fbfbfc" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="433" y="244" font-size="13" font-weight="700">Task worktree</text>
+  <text x="538" y="244" font-size="11" fill="#57606a">one per task, feat/… branch, one editor at a time</text>
+
+  <!-- Octo worker -->
+  <rect x="433" y="268" width="210" height="130" rx="10" fill="#e7f6ec" stroke="#2f8f4e" stroke-width="2"/>
+  <text x="538" y="296" text-anchor="middle" font-size="15" font-weight="700">Octo role</text>
+  <text x="538" y="315" text-anchor="middle" font-size="12" fill="#2f5d3e">Claude worker</text>
+  <text x="538" y="345" text-anchor="middle" font-size="12">design, build, test, fix</text>
+  <text x="538" y="365" text-anchor="middle" font-size="12">answers every finding</text>
+  <text x="538" y="385" text-anchor="middle" font-size="11" fill="#57606a">pstack skills offered per step</text>
+
+  <!-- Hammer worker -->
+  <rect x="703" y="268" width="210" height="130" rx="10" fill="#fdf0e3" stroke="#c2701e" stroke-width="2"/>
+  <text x="808" y="296" text-anchor="middle" font-size="15" font-weight="700">Hammer role</text>
+  <text x="808" y="315" text-anchor="middle" font-size="12" fill="#7a4a17">Codex worker</text>
+  <text x="808" y="345" text-anchor="middle" font-size="12">independent review</text>
+  <text x="808" y="365" text-anchor="middle" font-size="12">never edits tracked files</text>
+  <text x="808" y="385" text-anchor="middle" font-size="10.5" fill="#57606a">APPROVED / CHANGES_REQUESTED</text>
+
+  <!-- Octo <-> Hammer -->
+  <path d="M643,315 H699" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="673" y="307" text-anchor="middle" font-size="11" fill="#57606a">commit</text>
+  <path d="M703,355 H647" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="673" y="372" text-anchor="middle" font-size="11" fill="#57606a">findings</text>
+  <text x="673" y="432" text-anchor="middle" font-size="11" fill="#57606a">shared context: .orca-team/handoff.md</text>
+  <text x="673" y="450" text-anchor="middle" font-size="11" fill="#57606a">(request, AC, decisions, target commit, results)</text>
+
+  <!-- Gate -->
+  <rect x="30" y="490" width="900" height="50" rx="10" fill="#fff8e1" stroke="#b08900" stroke-width="1.5"/>
+  <text x="480" y="512" text-anchor="middle" font-size="13" font-weight="700">Done only when Hammer APPROVED the latest commit, required tests and build pass, and the acceptance criteria are met</text>
+  <text x="480" y="530" text-anchor="middle" font-size="12">Push, PR, merge, deploy and external posts need the owner's approval each time</text>
+
+  <!-- Repo note -->
+  <text x="30" y="572" font-size="12"><tspan font-weight="700">This repository:</tspan> SOUL.md, skills/ (process), setup/</text>
+  <text x="560" y="572" font-size="12"><tspan font-weight="700">Private per machine:</tspan> MEMORY.md, memory/</text>
+</svg>

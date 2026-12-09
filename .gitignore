@@ -1,0 +1,12 @@
+.DS_Store
+# Private, this machine only
+*/MEMORY.md
+*/memory/
+# Written by Orca; edits are replaced
+*/AGENTS.md
+*/CLAUDE.md
+*/bot.json
+*/.agents/skills/
+*/.claude/skills/
+setup/private-words.local
+*.bak.*

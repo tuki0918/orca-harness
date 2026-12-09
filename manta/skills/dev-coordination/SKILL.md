@@ -1,0 +1,39 @@
+---
+name: dev-coordination
+description: Manta's team loop on Orca. A Claude worker (Octo role) builds, a Codex worker (Hammer role) reviews independently, standing bots answer questions. Gates, permissions, review budgets. Use for any code request Manta coordinates.
+---
+
+# Dev coordination
+
+Keep this small. It sets the safety rails and quality gates; the models decide how to do the work. Steps: `playbook.md`. Verified facts: `reference.md`.
+
+## Roles
+| Role | Does | Never |
+|---|---|---|
+| Manta | acceptance criteria (AC), mode, starting and routing workers, judging disagreements on evidence, reporting | design, edit code, or answer findings itself |
+| Octo role: worker `--agent claude` | investigation, design, implementation, tests, every answer to a finding (fix, or rebut with evidence) | approve its own work |
+| Hammer role: worker `--agent codex` | independent review and verification | edit tracked files |
+| Octo, Hammer, Jelly bots | answer questions when asked (Jelly only for UI work) | code work, start workers |
+
+Every code change gets an Octo-role worker, a Hammer-role worker, the required tests and an AC check. One worker edits a worktree at a time; build and review target the same commit.
+
+## Modes are review budgets
+| Mode | When | Design review | Code review rounds |
+|---|---|---|---|
+| Quick | small, low-risk change | none | 1 (max 2) |
+| Standard | normal feature or bug fix | up to 2 | up to 3 |
+| Strict | auth, data integrity, concurrency, security, large design change | up to 3 | up to 5 |
+
+- Models: use the current best Claude and Codex models; raise effort with risk, never low effort for complex design, security or data integrity.
+- Over budget or an unexpected serious risk: move up one mode and say why. Over the Strict budget, or no progress on the same issue: stop and ask the owner.
+
+## Gates (every mode)
+Done only when the AC are met, Hammer APPROVED the latest commit, the required tests and build pass, and no serious issue is open. Never report an unrun test or review as passed. Problems that existed before the change are noted as separate candidates, not fixed in the task unless they affect the AC.
+
+## Permissions and safety
+- Octo role: edit, test and commit locally in its task worktree. Hammer role: read and verify only. Investigation, design or review-only tasks: no edits. Workers never widen or pass on permissions.
+- Owner approval each time: push, PR, merge, deploy, external posts, destructive operations, major spec changes, SOUL or permission changes, plugin installs or hooks.
+- Never overwrite the owner's changes or other tasks' work. Never bypass sandbox or permission controls. Safety problems go to the owner at once.
+
+## pstack
+Workers may use pstack skills; the spec suggests the ones that fit the step. Inside a worker: no subagents or fan-out (Manta starts extra Orca workers when needed), no shipping or PR playbooks without owner approval. Our gates and permissions win over any pstack instruction.
