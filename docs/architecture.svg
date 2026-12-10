@@ -1,11 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2328">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="670" viewBox="0 0 960 670" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1f2328">
   <title>Orca dev team harness</title>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
     </marker>
   </defs>
-  <rect width="960" height="600" fill="#ffffff"/>
+  <rect width="960" height="670" fill="#ffffff"/>
+
+  <!-- Triggers -->
+  <rect x="478" y="14" width="390" height="50" rx="10" fill="#f4effc" stroke="#7a5cc2" stroke-width="1.5"/>
+  <text x="673" y="35" text-anchor="middle" font-size="13" font-weight="700">Triggers: Orca automations</text>
+  <text x="673" y="54" text-anchor="middle" font-size="11" fill="#57606a">schedule, GitHub or Slack event, webhook, PR watch, reminder</text>
+  <path d="M673,64 V106" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="683" y="90" font-size="11" fill="#57606a">wakes Manta</text>
+
+  <g transform="translate(0,70)">
 
   <!-- Owner -->
   <rect x="30" y="40" width="200" height="110" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
@@ -50,8 +59,10 @@
   <text x="130" y="440" text-anchor="middle" font-size="11" fill="#57606a">UI/UX (Claude)</text>
 
   <!-- Manta -> workers -->
-  <path d="M673,150 V214" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-  <text x="683" y="188" font-size="11" fill="#57606a">starts workers, passes results on</text>
+  <path d="M648,150 V214" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="640" y="188" text-anchor="end" font-size="11" fill="#57606a">starts workers, passes results on</text>
+  <path d="M698,218 V154" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="706" y="188" font-size="11" fill="#57606a">reports (worker mail)</text>
 
   <!-- Task worktree -->
   <rect x="415" y="218" width="515" height="252" rx="12" fill="#fbfbfc" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -90,4 +101,5 @@
   <!-- Repo note -->
   <text x="30" y="572" font-size="12"><tspan font-weight="700">This repository:</tspan> SOUL.md, skills/ (process), setup/</text>
   <text x="560" y="572" font-size="12"><tspan font-weight="700">Private per machine:</tspan> MEMORY.md, memory/</text>
+  </g>
 </svg>
