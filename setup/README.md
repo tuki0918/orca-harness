@@ -25,8 +25,8 @@ The team is four Orca bots. Manta (Engineering Manager) plans, delegates and gat
    ```sh
    setup/install.sh --apply
    ```
-   This installs the pstack plugin for Claude Code and Codex, turns its routing hook off (`config/pstack-models.md`), and copies each bot's `SOUL.md`, `skills/` and `.claude/settings.json` into its Orca folder. Files it replaces are kept as `*.bak.<time>`.
-5. Start a new chat for each bot so it loads the new SOUL and settings.
+   This copies each bot's `SOUL.md` and `skills/` into its Orca folder. Files it replaces are kept as `*.bak.<time>`.
+5. Start a new chat for each bot so it loads the new SOUL and skills.
 
 ## What is not in this repository
 - `MEMORY.md` and `memory/` of each bot. They hold the owner's own preferences, project facts and work history, so they stay on each machine. Orca creates an empty `MEMORY.md` for a new bot.

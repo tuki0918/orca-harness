@@ -20,7 +20,7 @@ Done when: <AC>; <checks that must pass>.
 Budget: about <N> minutes; review round <k> of <max>. If it will not fit, report what is left.
 Scope: <edit, test, local commit | read and verify only> in this worktree. Push, PR, merge, deploy, external posts and destructive operations need the owner: stop and report. No subagents: Manta starts extra workers, and Hammer is the independent reviewer.
 Inputs: .orca-team/handoff.md. Report to .orca-team/<file>.md, then worker_done.
-pstack skills that may help: <e.g. pstack:tdd for regression tests, pstack:blast-radius for impact>.
+Working rules: SKILL.md "Working rules" in short, the ones that apply to this step.
 ```
 Hammer answers APPROVED, CHANGES_REQUESTED, DISCUSSION_REQUIRED or BLOCKED for a named commit, with severity, file:line, reason, repro and suggested fix for each finding.
 

@@ -35,5 +35,11 @@ Done only when the AC are met, Hammer APPROVED the latest commit, the required t
 - Owner approval each time: push, PR, merge, deploy, external posts, destructive operations, major spec changes, SOUL or permission changes, plugin installs or hooks.
 - Never overwrite the owner's changes or other tasks' work. Never bypass sandbox or permission controls. Safety problems go to the owner at once.
 
-## pstack
-Workers may use pstack skills; the spec suggests the ones that fit the step. Inside a worker: no subagents or fan-out (Manta starts extra Orca workers when needed), no shipping or PR playbooks without owner approval. Our gates and permissions win over any pstack instruction.
+## Working rules
+1. The AC are the whole bar: no review rounds or polish beyond them.
+2. Before done, verify against the real artifact (run it, read the actual value, read the diff), not a self-report or "it compiles".
+3. A finding that comes back twice becomes a test or lint in the project, not another note.
+4. After two failed fixes that rest on the same premise, test the premise before a third fix.
+5. Subtract before adding: remove what is dead or redundant, then make the smallest change that meets the AC.
+6. The Hammer role checks what the change could break beyond the diff, and proves the key fact by running code.
+7. Hard tasks only (Manta says why in the mode comment): 2 or 3 Octo-role workers build from different angles in separate worktrees; one Hammer-role worker judges them against the AC, picks a base and lists the ideas worth taking from the others; the base's worker applies them; then the normal review.

@@ -15,8 +15,8 @@ A small software team that runs on [Orca](https://github.com/stablyai/orca). You
 |---|---|---|---|---|
 | Owner | person | | Sends requests, makes decisions, approves push, PR, merge and deploy, checks the result in the real app | |
 | Manta (Engineering Manager) | standing bot | Claude | Turns a request into acceptance criteria, picks the mode, starts and routes workers, settles disagreements on evidence, reports | Edit product code, design, or answer review findings itself |
-| Octo (Software Engineer) | standing bot | Claude | Answers engineering questions from you or Manta in its own chat | Use pstack; change anything until you allow it |
-| Hammer (Quality Engineer) | standing bot | Codex | Answers quality and review questions in its own chat | Use pstack; change anything until you allow it |
+| Octo (Software Engineer) | standing bot | Claude | Answers engineering questions from you or Manta in its own chat | Change anything until you allow it |
+| Hammer (Quality Engineer) | standing bot | Codex | Answers quality and review questions in its own chat | Change anything until you allow it |
 | Jelly (Product Designer) | standing bot | Claude | Answers UI/UX questions, only for tasks with a user interface | Edit code or start workers |
 | Octo role | worker (one per task) | Claude | Investigates, designs, implements, tests, commits locally, answers every review finding with a fix or evidence | Approve its own work; push or open PRs without approval |
 | Hammer role | worker (one per review) | Codex | Reviews design and code independently, verifies claims, gives a verdict | Edit tracked files |
@@ -45,7 +45,6 @@ Details: `manta/skills/dev-coordination/` (`SKILL.md` rules, `playbook.md` steps
 |---|---|
 | `*/SOUL.md` | Each bot's role and limits |
 | `manta/skills/dev-coordination/` | The team process, worker spec template, measuring script |
-| `*/.claude/settings.json` | Turns pstack off for the Claude standing bots |
 | `setup/` | Install on a new machine: `setup/README.md` |
 | `docs/` | Diagrams |
 
@@ -57,16 +56,14 @@ Ways to check that the harness still does what it should. Run them after changin
 
 | Check | How | Status |
 |---|---|---|
-| Setup and privacy | `setup/install.sh` reports missing tools, pstack config drift, bot files that differ, and private text (home paths, emails, words in `setup/private-words.local`) in tracked files | in use |
+| Setup and privacy | `setup/install.sh` reports missing tools, bot files that differ, and private text (home paths, emails, words in `setup/private-words.local`) in tracked files | in use |
 | Cost per task | `python3 manta/skills/dev-coordination/scripts/usage.py --since <UTC ISO time> --path <worktree> --path ~/.orca/bots/manta` gives time, calls and tokens per agent from local logs | in use |
 | Before and after a process change | Compare the next real task with the previous one: wall time, tokens, review rounds, findings, owner interventions | in use |
-| Skill use by workers | Count `Skill` calls in the worker logs (`~/.claude/projects/<worktree>/*.jsonl`) and the `SKILL.md` files Codex read (`~/.codex/sessions/`) | done once by hand |
 | Prompt and harness lint | `/doctor prompt-audit` in Claude Code and `/claude-api harness-audit`, as named in the harness article below | not tried yet |
 
 ## References
 
 - [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/): why to remove step-by-step scripts, emphasis words and per-step reviews for newer models, and to give goals, completion criteria and real budgets instead. The worker spec template follows it.
-- [pstack](https://github.com/michael-denyer/pstack-claude): the development method skills the workers use (design, TDD, blast radius, review).
 - [Orca](https://github.com/stablyai/orca): bots, workers, worktrees and items.
 
 ## License
