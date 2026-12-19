@@ -17,9 +17,6 @@ Where a verified lesson goes (owner decision 2026-12-09): a project-specific fac
 ## Measuring
 `scripts/usage.py` reads local Claude (`~/.claude/projects/`) and Codex (`~/.codex/sessions/`) logs, offline. Codex totals are cumulative per session, so a window starting mid-session over-counts. Not in logs: money cost, effort actually used, Orca-internal runtime.
 
-## pstack (removed 2026-12-12)
-Owner decision: removed for reproducibility and a small harness. In 3 days of use the Claude sessions loaded none of its skills and the Codex reviews read 3 (type-system and boundary principles, TypeScript practice); those belong in each project's types and lint. Its useful rules are SKILL.md "Working rules".
-
 ## Harness repository (2026-12-09)
 - `~/.orca/bots` is a git repo. Tracked: SOUL.md, skills/, `setup/`, `docs/`. Private and untracked: each `MEMORY.md` and `memory/`, and the files Orca writes.
 - Tracked files hold no personal names, project names or home paths; `setup/install.sh` checks. Commit changes with a short reason; never revert MEMORY with git (use `orca bot memory forget`). Push needs the owner.

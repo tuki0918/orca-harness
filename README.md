@@ -5,7 +5,7 @@
 
 A small software team that runs on [Orca](https://github.com/stablyai/orca). You give a request to **Manta**, the engineering manager bot. Manta writes acceptance criteria, starts one worker to build the change and a worker on a different kind of agent to review it (by default Claude builds and Codex reviews; the two may be swapped for usage or newer models), and reports back only when the review, tests and criteria all pass.
 
-![How the team works: the owner talks to Manta; Manta starts a Claude worker (Octo role) and a Codex worker (Hammer role) in a task worktree and consults the standing bots](docs/architecture.svg)
+![How the team works: the owner talks to Manta; Manta starts an Octo-role worker (Claude by default) and a Hammer-role worker (Codex by default, a different agent) in a task worktree and consults the standing bots](docs/architecture.svg)
 
 [日本語版の構成図](docs/architecture.ja.svg)
 
