@@ -1,7 +1,7 @@
 # Dev coordination playbook
 
 ## Run a task
-1. A new request in a long chat: start a fresh Manta chat for it (`orca orchestration send --to 'bot:Manta — Engineering Manager' --chat new --type handoff --subject '<task>' --body-file <request>`) and run the task there. Long Manta chats were the largest token cost so far.
+1. Pick the chat. Home Chat takes requests, questions and decisions, and Quick tasks. A Standard or Strict task gets its own Manta chat, one per deliverable (not per project), started without asking (`orca orchestration send --to 'bot:Manta — Engineering Manager' --chat new --type handoff --subject '<work in plain words>' --body-file <request>`); its item, worktree and workers stay there. Long Manta chats were the largest token cost so far, and project knowledge belongs in the repository, not in a chat.
 2. Write the AC and add one item (`orca bot item add --title '<work in plain words>' --done-means '<AC>'`). Comment the mode and one line of reason.
 3. `orca repo list` and `orca worktree ps --since 7d`; never touch unrelated workspaces.
 4. Start the Octo-role worker in a new worktree (`orca orchestration worker-start --item <n> --worktree new-child --repo <project> --agent <Octo bot's agent> --model <id> --effort <level> --spec-file <spec>`). Its first step renames the branch to a type prefix without the user id (`git branch -m feat/<name>`).
@@ -10,6 +10,13 @@
 7. When the gates pass, write the final report and close the item.
 
 Ask the standing bots only at real decision points (a trade-off, a disagreement, a quality risk, a UI question for Jelly). Their answers come as mail; save the full text for workers with `orca orchestration inbox --limit 1 --full > <worktree>/.orca-team/<name>.md`.
+
+## Continue earlier work
+When the owner asks to change finished work ("fix A" after A, then B):
+1. Find A by the owner's words: `orca bot item list --all`, then `orca bot item show <n>` for its AC, decisions, worktree, branch and workers. If more than one could match, ask with their names.
+2. Add a new item for the change, in its own chat by the rule above, and link A's item in its description. Leave other tasks' worktrees alone.
+3. Not merged: continue on A's worktree and branch; the worker first checks for uncommitted changes. Merged or the worktree is gone: branch from the current default branch.
+4. Small change soon after: reopen A's Octo-role worker (`send --to dispatch:<newest id>`). Larger change or a long worker context: start a fresh worker on the same worktree with the item and diff as context. Review as usual.
 
 ## Worker spec
 Give the goal, the reason, the completion criteria and the budget. Prescribe steps only where order matters, and say why. No emphasis words and no "double-check" instructions.
@@ -36,3 +43,5 @@ Hammer answers APPROVED, CHANGES_REQUESTED, DISCUSSION_REQUIRED or BLOCKED for a
 
 ## Final report (Japanese, short)
 What changed, decisions, files, findings and answers, tests, review rounds, remaining risk, worktree and branch, what the owner must decide. Add one metrics line from `python3 skills/dev-coordination/scripts/usage.py --since <start> --path <worktree> --path ~/.orca/bots/manta`; write "unavailable" for anything not measured. Place verified lessons per reference.md (project facts into the project, role lessons into the bots' MEMORY).
+
+Keep project knowledge out of chats and `.orca-team/` (untracked, gone with the worktree). When a task turns up something the next person must know, ask the owner on the item whether to keep it, with a suggested place: a rule to enforce as a test or lint (most reliable); a reason or decision as a few lines in a short record in the repo (e.g. `docs/decisions.md`); a note for agents in AGENTS.md. On yes, the Octo-role worker adds it in the task diff and it is reviewed with the rest. Keep only what the next person needs, not history or review back-and-forth.
