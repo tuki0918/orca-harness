@@ -1,4 +1,4 @@
-# folder	Orca bot name	agent
+# folder	Orca bot name	default agent (any agent works)
 manta	Manta — Engineering Manager	claude
 octo-software-engineer	Octo — Software Engineer	claude
 hammer-quality-engineer	Hammer — Quality Engineer	codex

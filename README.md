@@ -11,17 +11,19 @@ A small software team that runs on [Orca](https://github.com/stablyai/orca). You
 
 ## Cast and roles
 
-| Who | Kind | Agent | Does | Does not |
+| Who | Kind | Default agent | Does | Does not |
 |---|---|---|---|---|
 | Owner | person | | Sends requests, makes decisions, approves push, PR, merge and deploy, checks the result in the real app | |
 | Manta (Engineering Manager) | standing bot | Claude | Turns a request into acceptance criteria, picks the mode, starts and routes workers, settles disagreements on evidence, reports | Edit product code, design, or answer review findings itself |
 | Octo (Software Engineer) | standing bot | Claude | Answers engineering questions from you or Manta in its own chat | Change anything until you allow it |
 | Hammer (Quality Engineer) | standing bot | Codex | Answers quality and review questions in its own chat | Change anything until you allow it |
 | Jelly (Product Designer) | standing bot | Claude | Answers UI/UX questions, only for tasks with a user interface | Edit code or start workers |
-| Octo role | worker (one per task) | Claude by default | Investigates, designs, implements, tests, commits locally, answers every review finding with a fix or evidence | Approve its own work; push or open PRs without approval |
-| Hammer role | worker (one per review) | Codex by default, always a different agent from the Octo role | Reviews design and code independently, verifies claims, gives a verdict | Edit tracked files |
+| Octo role | worker (one per task) | Claude | Investigates, designs, implements, tests, commits locally, answers every review finding with a fix or evidence | Approve its own work; push or open PRs without approval |
+| Hammer role | worker (one per review) | Codex, always a different agent from the Octo role | Reviews design and code independently, verifies claims, gives a verdict | Edit tracked files |
 
-Standing bots keep their own chat and memory. Workers start fresh for each task in a separate worktree and get their context from a spec and `.orca-team/handoff.md`. They do not inherit a bot's memory.
+Standing bots keep their own chat and memory. Workers start fresh for each task in a separate worktree and get their context from a spec and `.orca-team/handoff.md`. They do not inherit a bot's memory or agent: Manta picks each worker's agent when it starts one.
+
+The agents above are defaults. Change any of them when usage or newer models call for it; the one fixed rule is that the Octo-role and Hammer-role workers run on different kinds of agent, so the review stays independent.
 
 ## How a task runs
 
