@@ -1,6 +1,6 @@
 ---
 name: dev-coordination
-description: Manta's team loop on Orca. A Claude worker (Octo role) builds, a Codex worker (Hammer role) reviews independently, standing bots answer questions. Gates, permissions, review budgets. Use for any code request Manta coordinates.
+description: Manta's team loop on Orca. An Octo-role worker builds, a Hammer-role worker on a different kind of agent reviews independently, standing bots answer questions. Gates, permissions, review budgets. Use for any code request Manta coordinates.
 ---
 
 # Dev coordination
@@ -11,9 +11,11 @@ Keep this small. It sets the safety rails and quality gates; the models decide h
 | Role | Does | Never |
 |---|---|---|
 | Manta | acceptance criteria (AC), mode, starting and routing workers, judging disagreements on evidence, reporting | design, edit code, or answer findings itself |
-| Octo role: worker `--agent claude` | investigation, design, implementation, tests, every answer to a finding (fix, or rebut with evidence) | approve its own work |
-| Hammer role: worker `--agent codex` | independent review and verification | edit tracked files |
+| Octo role: worker (default `--agent claude`) | investigation, design, implementation, tests, every answer to a finding (fix, or rebut with evidence) | approve its own work |
+| Hammer role: worker (default `--agent codex`) | independent review and verification | edit tracked files |
 | Octo, Hammer, Jelly bots | answer questions when asked (Jelly only for UI work) | code work, start workers |
+
+The Octo and Hammer roles always run on different kinds of agent, so the review is independent. The defaults may be swapped (e.g. Codex builds, Claude reviews) when usage or newer models call for it; Manta says why in the mode comment.
 
 Every code change gets an Octo-role worker, a Hammer-role worker, the required tests and an AC check. One worker edits a worktree at a time; build and review target the same commit.
 
@@ -24,7 +26,7 @@ Every code change gets an Octo-role worker, a Hammer-role worker, the required t
 | Standard | normal feature or bug fix | up to 2 | up to 3 |
 | Strict | auth, data integrity, concurrency, security, large design change | up to 3 | up to 5 |
 
-- Models: use the current best Claude and Codex models; raise effort with risk, never low effort for complex design, security or data integrity.
+- Models: use the current best model of each agent; raise effort with risk, never low effort for complex design, security or data integrity.
 - Over budget or an unexpected serious risk: move up one mode and say why. Over the Strict budget, or no progress on the same issue: stop and ask the owner.
 
 ## Gates (every mode)

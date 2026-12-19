@@ -3,7 +3,7 @@
 > [!NOTE]
 > This is an experimental harness for small personal projects, shared as a record of what one person is trying. It is not a best practice or a recommended setup. Rules, roles and tools change as real tasks show what works.
 
-A small software team that runs on [Orca](https://github.com/stablyai/orca). You give a request to **Manta**, the engineering manager bot. Manta writes acceptance criteria, starts a Claude worker to build the change and a Codex worker to review it, and reports back only when the review, tests and criteria all pass.
+A small software team that runs on [Orca](https://github.com/stablyai/orca). You give a request to **Manta**, the engineering manager bot. Manta writes acceptance criteria, starts one worker to build the change and a worker on a different kind of agent to review it (by default Claude builds and Codex reviews; the two may be swapped for usage or newer models), and reports back only when the review, tests and criteria all pass.
 
 ![How the team works: the owner talks to Manta; Manta starts a Claude worker (Octo role) and a Codex worker (Hammer role) in a task worktree and consults the standing bots](docs/architecture.svg)
 
@@ -18,8 +18,8 @@ A small software team that runs on [Orca](https://github.com/stablyai/orca). You
 | Octo (Software Engineer) | standing bot | Claude | Answers engineering questions from you or Manta in its own chat | Change anything until you allow it |
 | Hammer (Quality Engineer) | standing bot | Codex | Answers quality and review questions in its own chat | Change anything until you allow it |
 | Jelly (Product Designer) | standing bot | Claude | Answers UI/UX questions, only for tasks with a user interface | Edit code or start workers |
-| Octo role | worker (one per task) | Claude | Investigates, designs, implements, tests, commits locally, answers every review finding with a fix or evidence | Approve its own work; push or open PRs without approval |
-| Hammer role | worker (one per review) | Codex | Reviews design and code independently, verifies claims, gives a verdict | Edit tracked files |
+| Octo role | worker (one per task) | Claude by default | Investigates, designs, implements, tests, commits locally, answers every review finding with a fix or evidence | Approve its own work; push or open PRs without approval |
+| Hammer role | worker (one per review) | Codex by default, always a different agent from the Octo role | Reviews design and code independently, verifies claims, gives a verdict | Edit tracked files |
 
 Standing bots keep their own chat and memory. Workers start fresh for each task in a separate worktree and get their context from a spec and `.orca-team/handoff.md`. They do not inherit a bot's memory.
 
