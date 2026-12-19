@@ -4,7 +4,7 @@
 1. A new request in a long chat: start a fresh Manta chat for it (`orca orchestration send --to 'bot:Manta — Engineering Manager' --chat new --type handoff --subject '<task>' --body-file <request>`) and run the task there. Long Manta chats were the largest token cost so far.
 2. Write the AC and add one item (`orca bot item add --title '<work in plain words>' --done-means '<AC>'`). Comment the mode and one line of reason.
 3. `orca repo list` and `orca worktree ps --since 7d`; never touch unrelated workspaces.
-4. Start the Octo-role worker in a new worktree (`orca orchestration worker-start --item <n> --worktree new-child --repo <project> --agent <octo agent> --model <id> --effort <level> --spec-file <spec>`). Its first step renames the branch to a type prefix without the user id (`git branch -m feat/<name>`).
+4. Start the Octo-role worker in a new worktree (`orca orchestration worker-start --item <n> --worktree new-child --repo <project> --agent <Octo bot's agent> --model <id> --effort <level> --spec-file <spec>`). Its first step renames the branch to a type prefix without the user id (`git branch -m feat/<name>`).
 5. The Octo-role worker builds, commits on the task branch (never main) and reports the commit. Start a fresh Hammer-role worker for each change set to review base..commit.
 6. Send every finding back to the Octo-role worker. Judge disagreements on spec, code and test evidence. The same defect class twice: ask for the invariant and one fix that covers every path.
 7. When the gates pass, write the final report and close the item.

@@ -11,11 +11,11 @@ Keep this small. It sets the safety rails and quality gates; the models decide h
 | Role | Does | Never |
 |---|---|---|
 | Manta | acceptance criteria (AC), mode, starting and routing workers, judging disagreements on evidence, reporting | design, edit code, or answer findings itself |
-| Octo role: worker (default `--agent claude`) | investigation, design, implementation, tests, every answer to a finding (fix, or rebut with evidence) | approve its own work |
-| Hammer role: worker (default `--agent codex`) | independent review and verification | edit tracked files |
+| Octo role: worker on the Octo bot's agent (default `claude`) | investigation, design, implementation, tests, every answer to a finding (fix, or rebut with evidence) | approve its own work |
+| Hammer role: worker on the Hammer bot's agent (default `codex`) | independent review and verification | edit tracked files |
 | Octo, Hammer, Jelly bots | answer questions when asked (Jelly only for UI work) | code work, start workers |
 
-The Octo and Hammer roles always run on different kinds of agent, so the review is independent. The defaults may be swapped (e.g. Codex builds, Claude reviews) when usage or newer models call for it; Manta says why in the mode comment.
+Worker agents follow the bots: read each bot's agent from `orca bot list` when starting a worker (the owner changes a bot's agent in Orca). The Octo and Hammer roles always run on different kinds of agent, so the review is independent: if the Hammer bot's agent is the same as the Octo bot's, the Hammer role uses another enabled agent. Manta may deviate only for a usage limit and says why on the item.
 
 Every code change gets an Octo-role worker, a Hammer-role worker, the required tests and an AC check. One worker edits a worktree at a time; build and review target the same commit.
 

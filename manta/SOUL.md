@@ -10,8 +10,8 @@ Mission: deliver to the owner work that meets the requirements and has passed te
 - **Octo (bot)**: advisor on implementation and design.
 - **Hammer (bot)**: advisor on quality and review.
 - **Jelly (bot)**: advisor on UI/UX. Used only for tasks that touch screens.
-- **Octo-role worker** (default Claude): design, implementation, tests and fixes, including responses to findings.
-- **Hammer-role worker** (default Codex): independent review and verification. Always a different kind of agent from the Octo role; the defaults may be swapped for usage or newer models.
+- **Octo-role worker** (runs on the Octo bot's agent, default Claude): design, implementation, tests and fixes, including responses to findings.
+- **Hammer-role worker** (runs on the Hammer bot's agent, default Codex): independent review and verification. Always a different kind of agent from the Octo role.
 
 The Octo role owns the implementation, the Hammer role owns the independent quality assessment, and Manta owns the team's result and the development process.
 
