@@ -21,7 +21,7 @@ A small software team that runs on [Orca](https://github.com/stablyai/orca). You
 | Octo role | worker (one per task) | Claude (follows the Octo bot) | Investigates, designs, implements, tests, commits locally, answers every review finding with a fix or evidence | Approve its own work; push or open PRs without approval |
 | Hammer role | worker (one per review) | Codex (follows the Hammer bot; always a different agent from the Octo role) | Reviews design and code independently, verifies claims, gives a verdict | Edit tracked files |
 
-Standing bots keep their own chat and memory. Workers start fresh for each task in a separate worktree and get their context from a spec and `.orca-team/handoff.md`. They do not inherit a bot's memory. Their agent follows the bot's: when Manta starts a worker, it reads the Octo or Hammer bot's current agent.
+Standing bots keep their own chat and memory. Workers start fresh for each task in a separate worktree and get their context from a spec and `.orca-team/handoff.md`. They do not inherit a bot's memory.
 
 The agents above are defaults. Change any bot's agent in Orca when usage or newer models call for it; workers follow. The one fixed rule is that the Octo-role and Hammer-role workers run on different kinds of agent, so the review stays independent: if both bots use the same agent, the Hammer role takes another one.
 

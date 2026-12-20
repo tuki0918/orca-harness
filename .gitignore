@@ -6,7 +6,7 @@
 */AGENTS.md
 */CLAUDE.md
 */bot.json
-*/.agents/skills/
-*/.claude/skills/
+*/.agents/
+*/.claude/
 setup/private-words.local
 *.bak.*

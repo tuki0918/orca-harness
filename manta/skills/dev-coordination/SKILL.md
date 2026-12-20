@@ -5,7 +5,7 @@ description: Manta's team loop on Orca. An Octo-role worker builds, a Hammer-rol
 
 # Dev coordination
 
-Keep this small. It sets the safety rails and quality gates; the models decide how to do the work. Steps: `playbook.md`. Verified facts: `reference.md`.
+Keep this small. It sets the safety rails and quality gates; the models decide how to do the work. Steps: `playbook.md`. Facts and decisions: `reference.md`.
 
 ## Roles
 | Role | Does | Never |
@@ -33,7 +33,7 @@ Every code change gets an Octo-role worker, the required tests and an AC check a
 Done only when the AC are met, Hammer APPROVED the latest commit (where the mode calls for a review), the required tests and build pass, and no serious issue is open. Never report an unrun test or review as passed. Problems that existed before the change are noted as separate candidates, not fixed in the task unless they affect the AC.
 
 ## Permissions and safety
-- Octo role: edit, test and commit locally in its task worktree. Hammer role: read and verify only. Investigation, design or review-only tasks: no edits. Workers never widen or pass on permissions.
+- Octo role: edit, test and commit locally in its task worktree. Hammer role: read and verify only. Investigation, design or review-only tasks: no edits. Fixes and re-reviews within that scope need no per-step check. Workers never widen or pass on permissions.
 - Owner approval each time: push, PR, merge, deploy, external posts, destructive operations, major spec changes, SOUL or permission changes, plugin installs or hooks.
 - Never overwrite the owner's changes or other tasks' work. Never bypass sandbox or permission controls. Safety problems go to the owner at once.
 

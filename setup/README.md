@@ -1,6 +1,6 @@
 # Setting up the team on a new machine
 
-The team is four Orca bots. Manta (Engineering Manager) plans, delegates and gates the work. Octo, Hammer and Jelly are consultants. The actual code work runs in Orca workers that Manta starts: Claude for implementation (Octo role) and Codex for independent review (Hammer role).
+The team is four Orca bots. Manta (Engineering Manager) plans, delegates and gates the work. Octo, Hammer and Jelly are consultants. The actual code work runs in Orca workers that Manta starts: one for implementation (Octo role) and one on a different kind of agent for independent review (Hammer role), by default Claude and Codex.
 
 ## Requirements
 - Orca, with Claude Code and Codex signed in

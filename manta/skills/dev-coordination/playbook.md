@@ -1,7 +1,7 @@
 # Dev coordination playbook
 
 ## Run a task
-1. Pick the chat. Home Chat takes requests, questions and decisions, and Quick tasks. A Standard or Strict task gets its own Manta chat, one per deliverable (not per project), started without asking (`orca orchestration send --to 'bot:Manta — Engineering Manager' --chat new --type handoff --subject '<work in plain words>' --body-file <request>`); its item, worktree and workers stay there. Long Manta chats were the largest token cost so far, and project knowledge belongs in the repository, not in a chat.
+1. Pick the chat. Home Chat takes requests, questions and decisions, and Quick tasks. A Standard or Strict task gets its own Manta chat, one per deliverable (not per project), started without asking (`orca orchestration send --to 'bot:Manta — Engineering Manager' --chat new --type handoff --subject '<work in plain words>' --body-file <request>`); its item, worktree and workers stay there.
 2. Write the AC and add one item (`orca bot item add --title '<work in plain words>' --done-means '<AC>'`). Comment the mode and one line of reason.
 3. `orca repo list` and `orca worktree ps --since 7d`; never touch unrelated workspaces.
 4. Start the Octo-role worker in a new worktree (`orca orchestration worker-start --item <n> --worktree new-child --repo <project> --agent <Octo bot's agent> --model <id> --effort <level> --spec-file <spec>`). Its first step renames the branch to a type prefix without the user id (`git branch -m feat/<name>`).
