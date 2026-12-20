@@ -17,7 +17,7 @@ Keep this small. It sets the safety rails and quality gates; the models decide h
 
 Worker agents follow the bots: read each bot's agent from `orca bot list` when starting a worker (the owner changes a bot's agent in Orca). The Octo and Hammer roles always run on different kinds of agent, so the review is independent: if the Hammer bot's agent is the same as the Octo bot's, the Hammer role uses another enabled agent. Manta may deviate only for a usage limit and says why on the item.
 
-Every code change gets an Octo-role worker, the required tests and an AC check against the real artifact. Standard and Strict changes also get a Hammer-role worker; a Quick change gets one only when Manta names a risk in the mode comment (owner decision 2026-12-20). One worker edits a worktree at a time; build and review target the same commit.
+Every code change gets an Octo-role worker, the required tests and an AC check against the real artifact. Standard and Strict changes also get a Hammer-role worker; a Quick change gets one only when Manta names a risk in the mode comment. One worker edits a worktree at a time; build and review target the same commit.
 
 ## Modes are review budgets
 | Mode | When | Design review | Code review rounds |
