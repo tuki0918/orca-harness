@@ -31,13 +31,13 @@ The agents above are defaults. Change any bot's agent in Orca when usage or newe
 
    | Mode | For | Design review | Code review rounds |
    |---|---|---|---|
-   | Quick | small, low-risk changes | none | 1 (max 2) |
+   | Quick | small, low-risk changes | none | 0, or 1 (max 2) when Manta names a risk |
    | Standard | normal features and bug fixes | up to 2 | up to 3 |
    | Strict | auth, data integrity, concurrency, security, large design changes | up to 3 | up to 5 |
 
 2. The Octo-role worker builds the change and commits it on a task branch. The Hammer-role worker reviews that commit and answers APPROVED, CHANGES_REQUESTED, DISCUSSION_REQUIRED or BLOCKED.
 3. Findings go back to the Octo-role worker, which fixes them or rebuts them with evidence. Over the round limit, or with no progress, Manta stops and asks you.
-4. Done only when Hammer approved the latest commit, the required tests and build pass, and the acceptance criteria are met. Push, PR, merge, deploy and external posts each need your approval.
+4. Done only when the required tests and build pass, the acceptance criteria are met, and, where the mode calls for a review, Hammer approved the latest commit. Push, PR, merge, deploy and external posts each need your approval.
 
 Details: `manta/skills/dev-coordination/` (`SKILL.md` rules, `playbook.md` steps, `reference.md` verified facts and decisions).
 
@@ -61,7 +61,7 @@ Ways to check that the harness still does what it should. Run them after changin
 | Setup and privacy | `setup/install.sh` reports missing tools, bot files that differ, and private text (home paths, emails, words in `setup/private-words.local`) in tracked files | in use |
 | Cost per task | `python3 manta/skills/dev-coordination/scripts/usage.py --since <UTC ISO time> --path <worktree> --path ~/.orca/bots/manta` gives time, calls and tokens per agent from local logs | in use |
 | Before and after a process change | Compare the next real task with the previous one: wall time, tokens, review rounds, findings, owner interventions | in use |
-| Prompt and harness lint | `/doctor prompt-audit` in Claude Code and `/claude-api harness-audit`, as named in the harness article below | not tried yet |
+| Prompt and harness lint | `claude -p '/doctor prompt-audit'` and `claude -p '/claude-api harness-audit'` from the repo root; both run headless and print a report | tried once |
 
 ## References
 

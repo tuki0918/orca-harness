@@ -17,12 +17,12 @@ Keep this small. It sets the safety rails and quality gates; the models decide h
 
 Worker agents follow the bots: read each bot's agent from `orca bot list` when starting a worker (the owner changes a bot's agent in Orca). The Octo and Hammer roles always run on different kinds of agent, so the review is independent: if the Hammer bot's agent is the same as the Octo bot's, the Hammer role uses another enabled agent. Manta may deviate only for a usage limit and says why on the item.
 
-Every code change gets an Octo-role worker, a Hammer-role worker, the required tests and an AC check. One worker edits a worktree at a time; build and review target the same commit.
+Every code change gets an Octo-role worker, the required tests and an AC check against the real artifact. Standard and Strict changes also get a Hammer-role worker; a Quick change gets one only when Manta names a risk in the mode comment (owner decision 2026-12-20). One worker edits a worktree at a time; build and review target the same commit.
 
 ## Modes are review budgets
 | Mode | When | Design review | Code review rounds |
 |---|---|---|---|
-| Quick | small, low-risk change | none | 1 (max 2) |
+| Quick | small, low-risk change | none | 0, or 1 (max 2) when Manta names a risk |
 | Standard | normal feature or bug fix | up to 2 | up to 3 |
 | Strict | auth, data integrity, concurrency, security, large design change | up to 3 | up to 5 |
 
@@ -30,7 +30,7 @@ Every code change gets an Octo-role worker, a Hammer-role worker, the required t
 - Over budget or an unexpected serious risk: move up one mode and say why. Over the Strict budget, or no progress on the same issue: stop and ask the owner.
 
 ## Gates (every mode)
-Done only when the AC are met, Hammer APPROVED the latest commit, the required tests and build pass, and no serious issue is open. Never report an unrun test or review as passed. Problems that existed before the change are noted as separate candidates, not fixed in the task unless they affect the AC.
+Done only when the AC are met, Hammer APPROVED the latest commit (where the mode calls for a review), the required tests and build pass, and no serious issue is open. Never report an unrun test or review as passed. Problems that existed before the change are noted as separate candidates, not fixed in the task unless they affect the AC.
 
 ## Permissions and safety
 - Octo role: edit, test and commit locally in its task worktree. Hammer role: read and verify only. Investigation, design or review-only tasks: no edits. Workers never widen or pass on permissions.
