@@ -26,7 +26,8 @@ Every code change gets an Octo-role worker, the required tests and an AC check a
 | Standard | normal feature or bug fix | up to 2 | up to 3 |
 | Strict | auth, data integrity, concurrency, security, large design change | up to 3 | up to 5 |
 
-- Models: use the current best model of each agent; raise effort with risk, never low effort for complex design, security or data integrity.
+- Models: use the current best model of each agent.
+- Effort, for every worker on any agent: `medium` for important work (design, implementation, fixes, reviews), `low` for running tests and research. Always pass `--model` and `--effort`; go higher only when the owner agrees.
 - Over budget or an unexpected serious risk: move up one mode and say why. Over the Strict budget, or no progress on the same issue: stop and ask the owner.
 
 ## Gates (every mode)
