@@ -1,4 +1,4 @@
-# Orca dev team harness
+# Orca personal dev team harness
 
 > [!NOTE]
 > This is an experimental harness for small personal projects, shared as a record of what one person is trying. It is not a best practice or a recommended setup. Rules, roles and tools change as real tasks show what works.
